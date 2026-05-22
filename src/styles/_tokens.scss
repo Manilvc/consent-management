@@ -1,0 +1,79 @@
+:root {
+  --bg-app: #fbfbfa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f6f7f8;
+  --bg-hover: #f1f2f4;
+  --bg-active: #e9eaed;
+  --bg-inverse: #0f1115;
+
+  --border-subtle: #ebecef;
+  --border-default: #dfe1e6;
+  --border-strong: #c7cad1;
+  --border-focus: #4f46e5;
+
+  --fg-default: #111318;
+  --fg-muted: #5b6270;
+  --fg-subtle: #8a8f99;
+  --fg-faint: #b3b7bf;
+  --fg-on-accent: #ffffff;
+  --fg-link: #4f46e5;
+
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef0ff;
+  --accent-soft-fg: #3730a3;
+
+  --status-active-bg: #e7f6ee;
+  --status-active-fg: #0f7a3a;
+  --status-active-dot: #1aa05a;
+
+  --status-draft-bg: #f1f2f4;
+  --status-draft-fg: #4a5160;
+  --status-draft-dot: #8a8f99;
+
+  --status-review-bg: #e8f0fe;
+  --status-review-fg: #1d4ed8;
+  --status-review-dot: #2563eb;
+
+  --status-deact-bg: #fdecec;
+  --status-deact-fg: #b42318;
+  --status-deact-dot: #d92d20;
+
+  --status-warn-bg: #fef4e6;
+  --status-warn-fg: #92400e;
+  --status-warn-dot: #d97706;
+
+  --status-archive-bg: #f1f2f4;
+  --status-archive-fg: #5b6270;
+  --status-archive-dot: #8a8f99;
+
+  --font-sans: "Geist", ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+
+  --shadow-xs: 0 1px 0 rgba(15, 17, 21, 0.04);
+  --shadow-sm: 0 1px 2px rgba(15, 17, 21, 0.06), 0 1px 0 rgba(15, 17, 21, 0.04);
+  --shadow-md: 0 6px 16px rgba(15, 17, 21, 0.08), 0 1px 0 rgba(15, 17, 21, 0.04);
+  --shadow-lg: 0 20px 40px rgba(15, 17, 21, 0.14), 0 2px 0 rgba(15, 17, 21, 0.04);
+
+  --sb-w: 232px;
+  --topbar-h: 48px;
+
+  /* Shorthand colour aliases used by components */
+  --c-active: var(--status-active-fg);
+  --c-warn:   var(--status-warn-dot);
+  --c-err:    var(--status-deact-fg);
+  --c-review: var(--status-review-fg);
+  --c-deact:  var(--status-deact-dot);
+  --c-draft:  var(--status-draft-dot);
+
+  /* Field / input background */
+  --bg-field: var(--bg-subtle);
+
+  /* Alias for border */
+  --border: var(--border-default);
+}
