@@ -6,7 +6,7 @@ import { AuditExportRequest } from '../models/api.models';
 @Injectable({ providedIn: 'root' })
 export class AuditApiService {
   private http = inject(HttpClient);
-  private base = `${environment.apiBaseUrl}/api/v1/audit`;
+  private base = `${environment.apiBaseUrl}/v1/audit`;
 
   list(filters: { actor_type?: string; action?: string; form_id?: string; user_id?: string; from_date?: string; to_date?: string; page?: number; limit?: number } = {}) {
     let params = new HttpParams()

@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 @Injectable({ providedIn: 'root' })
 export class AnalyticsApiService {
   private http = inject(HttpClient);
-  private base = `${environment.apiBaseUrl}/api/v1/analytics`;
+  private base = `${environment.apiBaseUrl}/v1/analytics`;
 
   getConsentTrend(days = 30, formId?: string) {
     let params = new HttpParams().set('days', days);

@@ -26,32 +26,32 @@ export class AuthService {
     return { ...claims, userUuid: claims.sub, orgId: claims.org_id };
   });
 
-  /** User UUID from JWT `sub` — path param for GET /api/v1/users/{user_uuid}. */
+  /** User UUID from JWT `sub` — path param for GET /v1/users/{user_uuid}. */
   getUserUuid(): string | null {
     return getUserUuidFromToken(this.accessToken());
   }
 
   login(username: string, password: string) {
     const body: TokenRequest = { grant_type: 'password', username, password };
-    return this.http.post<unknown>(`${this.base}/api/v1/auth/token`, body).pipe(
+    return this.http.post<unknown>(`${this.base}/v1/auth/token`, body).pipe(
       map(res => unwrapApiData<TokenResponse>(res)),
       tap(res => this.storeTokens(res))
     );
   }
 
   register(body: RegisterRequest) {
-    return this.http.post(`${this.base}/api/v1/auth/register`, body);
+    return this.http.post(`${this.base}/v1/auth/register`, body);
   }
 
   bootstrap(body: BootstrapRequest) {
-    return this.http.post(`${this.base}/api/v1/auth/bootstrap`, body);
+    return this.http.post(`${this.base}/v1/auth/bootstrap`, body);
   }
 
   refresh() {
     const refresh_token = localStorage.getItem(this.REFRESH_KEY);
     if (!refresh_token) return EMPTY;
     const body: RefreshRequest = { refresh_token };
-    return this.http.post<unknown>(`${this.base}/api/v1/auth/refresh`, body).pipe(
+    return this.http.post<unknown>(`${this.base}/v1/auth/refresh`, body).pipe(
       map(res => unwrapApiData<TokenResponse>(res)),
       tap(res => this.storeTokens(res)),
       catchError(() => { this.logout(); return EMPTY; })
@@ -62,16 +62,16 @@ export class AuthService {
     const token = localStorage.getItem(this.ACCESS_KEY);
     if (!token) return EMPTY;
     const body: RevokeRequest = { token };
-    return this.http.post(`${this.base}/api/v1/auth/revoke`, body);
+    return this.http.post(`${this.base}/v1/auth/revoke`, body);
   }
 
   introspect(token: string) {
     const body: IntrospectRequest = { token };
-    return this.http.post(`${this.base}/api/v1/auth/introspect`, body);
+    return this.http.post(`${this.base}/v1/auth/introspect`, body);
   }
 
   listRoles() {
-    return this.http.get(`${this.base}/api/v1/auth/roles`);
+    return this.http.get(`${this.base}/v1/auth/roles`);
   }
 
   logout() {

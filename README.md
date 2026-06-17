@@ -17,8 +17,8 @@ Production builds use `environment.prod.ts` (see `angular.json` `fileReplacement
 
 ### Auth flow
 
-1. Ensure the backend is running and bootstrapped (`POST /api/v1/auth/bootstrap` once).
-2. Open `/login` and sign in (`POST /api/v1/auth/token` with `grant_type: password`).
+1. Ensure the backend is running and bootstrapped (`POST /v1/auth/bootstrap` once).
+2. Open `/login` and sign in (`POST /v1/auth/token` with `grant_type: password`).
 3. Bearer tokens are attached automatically; 401 responses trigger refresh.
 
 ### HTTP services

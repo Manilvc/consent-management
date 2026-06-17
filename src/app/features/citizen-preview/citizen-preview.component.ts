@@ -449,7 +449,7 @@ export class CitizenPreviewComponent implements OnInit {
       next: (check) => {
         this.consentCheck.set(check);
         this.lastApiTrace.set(
-          `POST /api/v1/consents/check\n${JSON.stringify(checkBody, null, 2)}\n\n→ ${JSON.stringify(check, null, 2)}`
+          `POST /v1/consents/check\n${JSON.stringify(checkBody, null, 2)}\n\n→ ${JSON.stringify(check, null, 2)}`
         );
         this.loading.set(false);
       },
@@ -467,7 +467,7 @@ export class CitizenPreviewComponent implements OnInit {
         const items = extractItems<Record<string, unknown>>(res);
         this.userConsentsRaw.set(items);
         this.lastApiTrace.set(
-          `GET /api/v1/users/${userId}/consents\n\n→ ${items.length} record(s)\n${JSON.stringify(items.slice(0, 3), null, 2)}`
+          `GET /v1/users/${userId}/consents\n\n→ ${items.length} record(s)\n${JSON.stringify(items.slice(0, 3), null, 2)}`
         );
         this.loadingConsents.set(false);
       },
@@ -494,7 +494,7 @@ export class CitizenPreviewComponent implements OnInit {
     this.consentApi.grant(body).subscribe({
       next: (grant) => {
         this.lastGrant.set(grant);
-        this.lastApiTrace.set(`POST /api/v1/consents\n${JSON.stringify(body, null, 2)}\n\n→ ${JSON.stringify(grant, null, 2)}`);
+        this.lastApiTrace.set(`POST /v1/consents\n${JSON.stringify(body, null, 2)}\n\n→ ${JSON.stringify(grant, null, 2)}`);
         this.acting.set(false);
         this.screen.set('success');
         this.refreshPreviewData();
@@ -526,7 +526,7 @@ export class CitizenPreviewComponent implements OnInit {
 
     this.consentApi.decline(consentId, body).subscribe({
       next: (res) => {
-        this.lastApiTrace.set(`POST /api/v1/consents/${consentId}/decline\n${JSON.stringify(body, null, 2)}\n\n→ ${JSON.stringify(res, null, 2)}`);
+        this.lastApiTrace.set(`POST /v1/consents/${consentId}/decline\n${JSON.stringify(body, null, 2)}\n\n→ ${JSON.stringify(res, null, 2)}`);
         this.acting.set(false);
         this.screen.set('declined');
       },
@@ -542,7 +542,7 @@ export class CitizenPreviewComponent implements OnInit {
     this.acting.set(true);
     this.consentApi.withdraw(item.id, { reason: 'Withdrawn in citizen preview', channel: 'web' }).subscribe({
       next: (res) => {
-        this.lastApiTrace.set(`POST /api/v1/consents/${item.id}/withdraw\n\n→ ${JSON.stringify(res, null, 2)}`);
+        this.lastApiTrace.set(`POST /v1/consents/${item.id}/withdraw\n\n→ ${JSON.stringify(res, null, 2)}`);
         this.acting.set(false);
         this.loadUserConsents();
       },

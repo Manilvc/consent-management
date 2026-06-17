@@ -59,17 +59,15 @@ export function toCreateVersionRequest(draft: ConsentDraft, reviewerNote?: strin
   const parties = draft.thirdParties.map(p => p.trim()).filter(Boolean);
   const note = reviewerNote?.trim() || null;
   return {
-    version_number: INITIAL_FORM_VERSION,
-    changelog: note || 'Initial version',
-    data_fields: toDataFieldsPayload(draft.dataFields),
     title: draft.name.trim(),
-    description: draft.description.trim(),
     purpose: draft.purpose.trim(),
     legal_basis: draft.legalBasis,
     retention_days: draft.retentionDays,
     expiry_days: draft.expiryDays,
+    description: draft.description.trim() || null,
     third_parties: parties.length ? parties : null,
     user_rights: draft.userRights.length ? [...draft.userRights] : null,
+    data_fields: toDataFieldsPayload(draft.dataFields),
     custom_body: draft.customBody.trim() || null,
     reviewer_note: note,
   };

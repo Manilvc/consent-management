@@ -1,5 +1,5 @@
 export const environment = {
   production: false,
-  /** Base URL of the DPDP Consent Management API (no trailing slash). */
-  apiBaseUrl: 'http://localhost:9000',
+  /** Base URL — services append /v1/... (no trailing slash, no /api prefix). */
+  apiBaseUrl: 'https://dev-consent-api.everycred.com',
 };

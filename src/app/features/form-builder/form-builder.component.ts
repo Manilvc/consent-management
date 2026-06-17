@@ -19,7 +19,7 @@ import { formatApiErrorMessage } from '../../core/utils/api-mapper';
 function blankDraft(): ConsentDraft {
   return {
     name: '', code: '', description: '', purpose: '', orgId: '',
-    dataFields: [{ id: 'df_' + Math.random().toString(36).slice(2,8), name: '', type: 'string', required: true, note: '' }],
+    dataFields: [{ id: 'df_' + Math.random().toString(36).slice(2,8), name: '', type: 'string', required: false, note: '' }],
     legalBasis: 'consent', retentionDays: 180, expiryDays: 365,
     thirdParties: [], userRights: ['withdraw', 'access', 'delete'],
     customBody: '<p>By clicking <strong>I Agree</strong>, you authorise DigiLocker to share the selected attributes with the requesting entity for the stated purpose.</p>',
@@ -159,6 +159,12 @@ const ALL_RIGHTS: { id: UserRight; label: string }[] = [
           </div>
           <div class="modal-body">
             <div class="col gap-12">
+              @if (apiError()) {
+                <div class="banner err">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ic"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.8" fill="currentColor"/></svg>
+                  {{ apiError() }}
+                </div>
+              }
               <div class="banner info">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ic"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01"/><path d="M11 12h1v5h1"/></svg>
                 <div><strong>Versioning policy:</strong> when a new version is published, existing users keep their current consent active until they re-accept the new one.</div>
@@ -625,7 +631,7 @@ export class FormBuilderComponent implements OnInit {
             const versionId = extractVersionId(version);
             if (submitForReview) {
               return this.versionApi.submit(formId, versionId, {
-                reviewer_notes: this.reviewerNote.trim() || null,
+                reviewer_note: this.reviewerNote.trim() || null,
               }).pipe(switchMap(() => of(formId)));
             }
             return of(formId);

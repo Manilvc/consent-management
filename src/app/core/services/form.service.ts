@@ -8,7 +8,7 @@ import { unwrapApiData } from '../utils/api-mapper';
 @Injectable({ providedIn: 'root' })
 export class FormService {
   private http = inject(HttpClient);
-  private base = `${environment.apiBaseUrl}/api/v1/forms`;
+  private base = `${environment.apiBaseUrl}/v1/forms`;
 
   list(filters: { status?: string; owner?: string; q?: string; sort_by?: string; page?: number; limit?: number } = {}) {
     let params = new HttpParams()
@@ -45,5 +45,13 @@ export class FormService {
 
   deactivate(formId: string, body: DeactivateFormRequest) {
     return this.http.post<any>(`${this.base}/${formId}/deactivate`, body);
+  }
+
+  getPublishedByOrg(orgId: string) {
+    return this.http.get<any>(`${this.base}/org/${orgId}/published`);
+  }
+
+  getLatestPublishedByOrg(orgId: string) {
+    return this.http.get<any>(`${this.base}/org/${orgId}/latest-published`);
   }
 }

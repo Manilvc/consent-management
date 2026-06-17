@@ -9,3 +9,4 @@ export { AnalyticsApiService } from './analytics-api.service';
 export { ReconsentService } from './reconsent.service';
 export { NotificationService } from './notification.service';
 export { ConsentDataService } from './consent-data.service';
+export { PublicConsentService } from './public-consent.service';

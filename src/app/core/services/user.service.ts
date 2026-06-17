@@ -6,7 +6,7 @@ import { DpdpUserCreateRequest, ErasureRequest, PortabilityRequest, NomineeCreat
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private http = inject(HttpClient);
-  private base = `${environment.apiBaseUrl}/api/v1/users`;
+  private base = `${environment.apiBaseUrl}/v1/users`;
 
   list(orgId?: string, page = 1, limit = 20) {
     let params = new HttpParams().set('page', page).set('limit', limit);

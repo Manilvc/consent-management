@@ -6,7 +6,7 @@ import { ExpiryReminderRequest, TestNotificationRequest } from '../models/api.mo
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
   private http = inject(HttpClient);
-  private base = `${environment.apiBaseUrl}/api/v1/notifications`;
+  private base = `${environment.apiBaseUrl}/v1/notifications`;
 
   sendExpiryReminder(body: ExpiryReminderRequest) {
     return this.http.post<any>(`${this.base}/expiry-reminder`, body);

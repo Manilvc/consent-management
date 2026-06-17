@@ -17,7 +17,7 @@ export function decodeJwtPayload(token: string | null): Record<string, unknown> 
   }
 }
 
-/** `sub` claim from the access token — use as `user_uuid` for GET /api/v1/users/{id}. */
+/** `sub` claim from the access token — use as `user_uuid` for GET /v1/users/{id}. */
 export function getUserUuidFromToken(token: string | null): string | null {
   const payload = decodeJwtPayload(token);
   const sub = payload?.['sub'];

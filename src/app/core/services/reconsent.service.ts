@@ -6,7 +6,7 @@ import { ReconsentNotifyRequest, BulkRevokeRequest } from '../models/api.models'
 @Injectable({ providedIn: 'root' })
 export class ReconsentService {
   private http = inject(HttpClient);
-  private base = `${environment.apiBaseUrl}/api/v1/reconsent`;
+  private base = `${environment.apiBaseUrl}/v1/reconsent`;
 
   getPending(formId?: string, page = 1, limit = 20) {
     let params = new HttpParams().set('page', page).set('limit', limit);

@@ -10,7 +10,7 @@ const refreshSubject = new BehaviorSubject<string | null>(null);
 export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next: HttpHandlerFn) => {
   const auth = inject(AuthService);
   const token = auth.accessToken();
-  const isAuthEndpoint = req.url.includes('/auth/token') || req.url.includes('/auth/refresh') || req.url.includes('/auth/register') || req.url.includes('/auth/bootstrap');
+  const isAuthEndpoint = req.url.includes('/auth/token') || req.url.includes('/auth/refresh') || req.url.includes('/auth/register') || req.url.includes('/auth/bootstrap') || req.url.includes('/v1/public/');
 
   const authReq = token && !isAuthEndpoint ? addToken(req, token) : req;
 

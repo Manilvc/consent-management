@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(npx ng *)",
-      "WebFetch(domain:localhost)"
+      "WebFetch(domain:localhost)",
+      "WebFetch(domain:192.168.30.54)"
     ]
   }
 }

@@ -10,7 +10,7 @@ import { unwrapApiData } from '../utils/api-mapper';
 @Injectable({ providedIn: 'root' })
 export class ConsentService {
   private http = inject(HttpClient);
-  private base = `${environment.apiBaseUrl}/api/v1/consents`;
+  private base = `${environment.apiBaseUrl}/v1/consents`;
 
   list(filters: {
     user_id?: string; form_id?: string; version?: string; status?: string;

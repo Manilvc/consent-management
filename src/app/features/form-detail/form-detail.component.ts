@@ -1016,7 +1016,7 @@ export class FormDetailComponent implements OnInit {
     const version = this.showRollback();
     if (!f?.id || !version) return;
     this.versionApi.rollback(f.id, version, {
-      rollback_reason: `Rollback to ${version} from admin UI`,
+      reason: `Rollback to ${version} from admin UI`,
     }).subscribe({
       next: () => {
         this.showRollback.set(null);
